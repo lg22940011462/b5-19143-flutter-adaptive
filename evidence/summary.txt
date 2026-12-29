@@ -1,0 +1,17 @@
+OK  exit=0 expected=0  [workspace] flutter pub get
+OK  exit=0 expected=0  [solution] flutter pub get
+OK  exit=0 expected=0  [alt_solution] flutter pub get
+OK  exit=0 expected=0  [workspace] flutter pub get --offline
+OK  exit=0 expected=0  [solution] flutter pub get --offline
+OK  exit=0 expected=0  [alt_solution] flutter pub get --offline
+OK  exit=0 expected=0  [.] dart run verifier/check_layout.dart
+OK  exit=0 expected=0  [solution] flutter analyze --fatal-infos
+OK  exit=0 expected=0  [alt_solution] flutter analyze --fatal-infos
+OK  exit=0 expected=0  [solution] flutter build web --release
+OK  exit=0 expected=0  [workspace] flutter test
+OK  exit=0 expected=0  [solution] flutter test
+OK  exit=0 expected=0  [alt_solution] flutter test
+OK  exit=1 expected=1  [.] dart run verifier/run.dart --app workspace --repeat 3 --report evidence/workspace_report.json
+OK  exit=0 expected=0  [.] dart run verifier/run.dart --app solution --report evidence/solution_report.json
+OK  exit=0 expected=0  [.] dart run verifier/run.dart --app alt_solution --report evidence/alt_solution_report.json
+OK  exit=0 expected=0  [.] dart run verifier/mutants.dart --report evidence/mutants_report.json

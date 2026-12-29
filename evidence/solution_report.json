@@ -1,0 +1,16 @@
+{
+  "app": "solution",
+  "repeat": 1,
+  "checks": 26,
+  "exitCode": 0,
+  "consistent": true,
+  "runs": [
+    {
+      "run": 1,
+      "exitCode": 0,
+      "passed": 26,
+      "failed": []
+    }
+  ],
+  "failures": {}
+}

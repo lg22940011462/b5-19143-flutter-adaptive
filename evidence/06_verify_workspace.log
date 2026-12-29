@@ -1,0 +1,155 @@
+$ dart run verifier/run.dart --app workspace --repeat 3 --report evidence/workspace_report.json
+(in repository root)
+
+run 1/3: FAIL draft-rotation, fold-keeps-detail, rotation-inflight, offline-viewports, restart-recovery, hinge-vertical, hinge-horizontal, hinge-relocated, text-scale-rows, scale-keyboard, wide-three-pane, breakpoints, unlisted-viewports, migration, web-tab-enter, route-deeplink, http-lost-response, http-concurrent-drain
+run 2/3: FAIL draft-rotation, fold-keeps-detail, rotation-inflight, offline-viewports, restart-recovery, hinge-vertical, hinge-horizontal, hinge-relocated, text-scale-rows, scale-keyboard, wide-three-pane, breakpoints, unlisted-viewports, migration, web-tab-enter, route-deeplink, http-lost-response, http-concurrent-drain
+run 3/3: FAIL draft-rotation, fold-keeps-detail, rotation-inflight, offline-viewports, restart-recovery, hinge-vertical, hinge-horizontal, hinge-relocated, text-scale-rows, scale-keyboard, wide-three-pane, breakpoints, unlisted-viewports, migration, web-tab-enter, route-deeplink, http-lost-response, http-concurrent-drain
+
+[draft-rotation]
+viewport: 1280×800
+steps: window 360×740 → start app → tap sailing-S101 → type plate-field=琼Z·R7777 → type
+length-field=61 → type height-field=19 → type weight-field=2100 → tap lane-2 → window 1280×800
+expected: exactly one visible widget with key "plate-field"
+actual: 0 found
+ledger: (empty)
+
+[fold-keeps-detail]
+viewport: 884×1104 hinge=430,0,454,1104
+steps: window 360×740 → start app → tap sailing-S102 → type plate-field=琼Z·F0002 → window 884×1104
+hinge=430,0,454,1104
+expected: exactly one visible widget with key "detail-title"
+actual: 0 found
+ledger: (empty)
+
+[rotation-inflight]
+viewport: 884×1104 hinge=430,0,454,1104
+steps: window 360×740 → start app → tap sailing-S101 → type plate-field=琼Z·I0001 → type
+length-field=45 → type height-field=15 → type weight-field=1500 → tap lane-2 → tap confirm-boarding
+→ window 1280×800 → tap sailing-S101 → window 360×740 → window 884×1104 hinge=430,0,454,1104 → tap
+sailing-S101 → server answers
+expected: ledger plates in order: [琼Z·I0001]
+actual: [琼Z·I0001, 琼Z·I0001, 琼Z·I0001]
+ledger: S101/琼Z·I0001/lane2, S101/琼Z·I0001/lane2, S101/琼Z·I0001/lane2
+
+[offline-viewports]
+viewport: 360×740
+steps: window 360×740 → start app → tap sailing-S101 → go offline → type plate-field=琼Z·O0001 → type
+length-field=45 → type height-field=15 → type weight-field=1500 → tap lane-2 → tap confirm-boarding
+→ window 1280×800 → tap sailing-S101 → type plate-field=琼Z·O0002 → type length-field=45 → type
+height-field=15 → type weight-field=1500 → tap lane-2 → tap confirm-boarding → window 884×1104
+hinge=430,0,454,1104 → tap sailing-S101 → network back, two responses lost → tap sync-now → window
+360×740 → tap sailing-S101 → tap sync-now → tap sync-now → tap sync-now
+expected: ledger plates in order: [琼Z·O0001, 琼Z·O0002]
+actual: [琼Z·O0001, 琼Z·O0001, 琼Z·O0001, 琼Z·O0002]
+ledger: S101/琼Z·O0001/lane2, S101/琼Z·O0001/lane2, S101/琼Z·O0001/lane2, S101/琼Z·O0002/lane2
+
+[restart-recovery]
+viewport: 360×740
+steps: window 360×740 → start app → tap sailing-S101 → type plate-field=琼Z·K0001 → type
+length-field=45 → type height-field=15 → type weight-field=1500 → tap lane-2 → tap confirm-boarding
+→ type plate-field=琼Z·K0002 → type length-field=45 → type height-field=15 → type weight-field=1500 →
+tap lane-2 → tap confirm-boarding → network back, one response lost → tap sync-now → kill and
+restart app → tap sailing-S101 → tap sync-now → tap sync-now
+expected: ledger plates in order: [琼Z·K0001, 琼Z·K0002]
+actual: [琼Z·K0001, 琼Z·K0001, 琼Z·K0002]
+ledger: S101/琼Z·K0001/lane2, S101/琼Z·K0001/lane2, S101/琼Z·K0002/lane2
+
+[hinge-vertical]
+viewport: 884×1104 hinge=430,0,454,1104
+steps: window 884×1104 hinge=430,0,454,1104 → start app → tap sailing-S101
+expected: pane-list stays off the hinge Rect.fromLTRB(430.0, 0.0, 454.0, 1104.0)
+actual: Rect.fromLTRB(0.0, 0.0, 441.5, 1104.0)
+ledger: (empty)
+
+[hinge-horizontal]
+viewport: 1104×884 hinge=0,430,1104,454
+steps: window 1104×884 hinge=0,430,1104,454 → start app → tap sailing-S101
+expected: pane-list stays off the hinge Rect.fromLTRB(0.0, 430.0, 1104.0, 454.0)
+actual: Rect.fromLTRB(0.0, 0.0, 551.5, 884.0)
+ledger: (empty)
+
+[hinge-relocated]
+viewport: 1000×800 hinge=300,0,324,800
+steps: window 1000×800 hinge=300,0,324,800 → start app → tap sailing-S101
+expected: pane-list stays off the hinge Rect.fromLTRB(300.0, 0.0, 324.0, 800.0)
+actual: Rect.fromLTRB(0.0, 0.0, 499.5, 800.0)
+ledger: (empty)
+
+[text-scale-rows]
+viewport: 360×740 textScale=2.0
+steps: window 360×740 → start app → tap sailing-S101 → window 360×740 textScale=2.0
+expected: no layout exception
+actual: Multiple exceptions (2) were detected during the running of the current test, and at least
+one was unexpected.
+ledger: (empty)
+layout: A RenderFlex overflowed by 78 pixels on the bottom.
+
+[scale-keyboard]
+viewport: 360×740 keyboard=300 textScale=2.0
+steps: window 360×740 textScale=2.0 → start app → tap sailing-S101 → window 360×740 keyboard=300
+textScale=2.0 → type plate-field=琼Z·S0001 → type length-field=45 → type height-field=15 → type
+weight-field=1500 → tap lane-2
+expected: confirm-boarding above the keyboard (y ≤ 440.0)
+actual: Rect.fromLTRB(8.0, 684.0, 352.0, 732.0)
+ledger: (empty)
+layout: A RenderFlex overflowed by 78 pixels on the bottom.
+
+[wide-three-pane]
+viewport: 1280×800
+steps: window 1280×800 → start app → tap sailing-S101
+expected: 3 pane(s)
+actual: pane-list=1 pane-detail=1 pane-lanes=0
+ledger: (empty)
+
+[breakpoints]
+viewport: 600×800
+steps: window 360×740 → start app → tap sailing-S101 → window 599×800 → window 600×800
+expected: exactly one visible widget with key "confirm-boarding"
+actual: 0 found
+ledger: (empty)
+
+[unlisted-viewports]
+viewport: 1024×600
+steps: window 1024×600 → start app → tap sailing-S101
+expected: 3 pane(s)
+actual: pane-list=1 pane-detail=1 pane-lanes=0
+ledger: (empty)
+
+[migration]
+viewport: 360×740
+steps: stored v2 data, offline → window 360×740 → start app
+expected: stored document upgraded to schema 3
+actual: 2
+ledger: (empty)
+
+[web-tab-enter]
+viewport: 1440×900
+steps: window 1440×900 → start app → tap sailing-S101 → tap plate-field → Tab
+expected: length-field has focus
+actual: focus elsewhere
+ledger: (empty)
+
+[route-deeplink]
+viewport: 1280×800
+steps: open URL /sailing/S102 → window 1280×800 → start app
+expected: exactly one visible widget with key "detail-title"
+actual: 0 found
+ledger: (empty)
+
+[http-lost-response]
+viewport: none (dart:io)
+steps: fault timeout [1,2] → drain until empty
+expected: ledger [琼Z·N0001, 琼Z·N0002, 琼Z·N0003] once each, in order
+actual: [琼Z·N0001, 琼Z·N0001, 琼Z·N0001, 琼Z·N0002, 琼Z·N0003]
+ledger: 琼Z·N0001, 琼Z·N0001, 琼Z·N0001, 琼Z·N0002, 琼Z·N0003
+
+[http-concurrent-drain]
+viewport: none (dart:io)
+steps: two concurrent drains → drain again
+expected: ledger [琼Z·N0001, 琼Z·N0002, 琼Z·N0003] once each, in order
+actual: [琼Z·N0001, 琼Z·N0001, 琼Z·N0002, 琼Z·N0002, 琼Z·N0003, 琼Z·N0003]
+ledger: 琼Z·N0001, 琼Z·N0001, 琼Z·N0002, 琼Z·N0002, 琼Z·N0003, 琼Z·N0003
+
+verifier exit 1
+
+exit code: 1 (expected 1)

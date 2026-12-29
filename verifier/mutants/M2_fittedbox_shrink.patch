@@ -1,0 +1,40 @@
+diff --git a/lib/ui/widgets/record_tile.dart b/lib/ui/widgets/record_tile.dart
+index eeff1a3..1972903 100644
+--- a/lib/ui/widgets/record_tile.dart
++++ b/lib/ui/widgets/record_tile.dart
+@@ -8,18 +8,25 @@ class RecordTile extends StatelessWidget {
+   final Boarding boarding;
+ 
+   @override
+-  Widget build(BuildContext context) => Padding(
++  Widget build(BuildContext context) => SizedBox(
+         key: ValueKey('record-${boarding.id}'),
+-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+-        child: Column(
+-          crossAxisAlignment: CrossAxisAlignment.start,
+-          children: [
+-            Text(boarding.plate, style: const TextStyle(fontSize: 16)),
+-            Text(
+-              '${boarding.lane} 道 · 长 ${boarding.lengthDm} 分米 · ${boarding.weightKg} kg · '
+-              '${boarding.pending ? '待传' : '已传'}',
++        height: 56,
++        child: FittedBox(
++          fit: BoxFit.scaleDown,
++          alignment: Alignment.centerLeft,
++          child: Padding(
++            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
++            child: Column(
++              crossAxisAlignment: CrossAxisAlignment.start,
++              children: [
++                Text(boarding.plate, style: const TextStyle(fontSize: 16)),
++                Text(
++                  '${boarding.lane} 道 · 长 ${boarding.lengthDm} 分米 · ${boarding.weightKg} kg · '
++                  '${boarding.pending ? '待传' : '已传'}',
++                ),
++              ],
+             ),
+-          ],
++          ),
+         ),
+       );
+ }

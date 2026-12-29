@@ -1,0 +1,6 @@
+$ dart run verifier/check_layout.dart
+(in repository root)
+
+layout, licence, provenance and hygiene checks passed
+
+exit code: 0 (expected 0)

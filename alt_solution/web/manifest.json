@@ -1,0 +1,9 @@
+{
+  "name": "潮汐渡口检票台",
+  "short_name": "潮汐渡口",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0b6e8a",
+  "icons": []
+}

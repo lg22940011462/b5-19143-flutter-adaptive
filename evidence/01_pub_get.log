@@ -1,0 +1,66 @@
+$ flutter pub get
+(in workspace/)
+
+Resolving dependencies...
+Downloading packages...
+  material_color_utilities 0.13.0 (0.13.1 available)
+  test_api 0.7.14 (0.7.16 available)
+Got dependencies!
+2 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+
+exit code: 0 (expected 0)
+
+$ flutter pub get
+(in solution/)
+
+Resolving dependencies...
+Downloading packages...
+  material_color_utilities 0.13.0 (0.13.1 available)
+  test_api 0.7.14 (0.7.16 available)
+Got dependencies!
+2 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+
+exit code: 0 (expected 0)
+
+$ flutter pub get
+(in alt_solution/)
+
+Resolving dependencies...
+Downloading packages...
+  material_color_utilities 0.13.0 (0.13.1 available)
+  test_api 0.7.14 (0.7.16 available)
+Got dependencies!
+2 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+
+exit code: 0 (expected 0)
+
+$ flutter pub get --offline
+(in workspace/)
+
+Resolving dependencies...
+Downloading packages...
+Got dependencies!
+
+exit code: 0 (expected 0)
+
+$ flutter pub get --offline
+(in solution/)
+
+Resolving dependencies...
+Downloading packages...
+Got dependencies!
+
+exit code: 0 (expected 0)
+
+$ flutter pub get --offline
+(in alt_solution/)
+
+Resolving dependencies...
+Downloading packages...
+Got dependencies!
+
+exit code: 0 (expected 0)
+

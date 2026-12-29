@@ -1,0 +1,13 @@
+diff --git a/lib/data/migration.dart b/lib/data/migration.dart
+index 8f39b67..da450d4 100644
+--- a/lib/data/migration.dart
++++ b/lib/data/migration.dart
+@@ -16,7 +16,7 @@ Map<String, dynamic> migrateStore(Map<String, dynamic> source) {
+       for (final e in _entries(source['history'])) _toDecimetres(e),
+     ],
+     'outbox': [
+-      for (final e in _entries(source['outbox']))
++      for (final e in _entries(source['outbox']).take(0))
+         {..._toDecimetres(e), 'key': e['key'] ?? _legacyKey(e)},
+     ],
+   };

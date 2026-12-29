@@ -1,0 +1,17 @@
+{
+  "schema": 2,
+  "sailings": [
+    {"id": "S101", "title": "潮汐渡口 → 望潮屿 07:30", "departure": "2026-08-01T07:30"},
+    {"id": "S102", "title": "潮汐渡口 → 望潮屿 11:30", "departure": "2026-08-01T11:30"},
+    {"id": "S103", "title": "望潮屿 → 潮汐渡口 16:00", "departure": "2026-08-01T16:00"},
+    {"id": "S104", "title": "潮汐渡口 → 白鹭洲 08:10", "departure": "2026-08-02T08:10"},
+    {"id": "S105", "title": "白鹭洲 → 潮汐渡口 17:40", "departure": "2026-08-02T17:40"}
+  ],
+  "history": [
+    {"id": "H0001", "sailingId": "S101", "plate": "琼Z·A1001", "lengthM": 4.8, "heightDm": 15, "weightKg": 1600, "lane": 1, "at": "2026-08-01T07:02:00"},
+    {"id": "H0002", "sailingId": "S101", "plate": "琼Z·B2002", "lengthM": 5.2, "heightDm": 16, "weightKg": 1800, "lane": 1, "at": "2026-08-01T07:05:00"},
+    {"id": "H0003", "sailingId": "S101", "plate": "琼Z·C3003", "lengthM": 12.0, "heightDm": 38, "weightKg": 3200, "lane": 2, "at": "2026-08-01T07:09:00"},
+    {"id": "H0004", "sailingId": "S102", "plate": "琼Z·D4004", "lengthM": 4.3, "heightDm": 15, "weightKg": 1300, "lane": 3, "at": "2026-08-01T10:58:00"}
+  ],
+  "outbox": []
+}

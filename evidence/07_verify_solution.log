@@ -1,0 +1,8 @@
+$ dart run verifier/run.dart --app solution --report evidence/solution_report.json
+(in repository root)
+
+run 1/1: PASS
+
+verifier exit 0
+
+exit code: 0 (expected 0)

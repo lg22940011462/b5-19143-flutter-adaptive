@@ -1,0 +1,35 @@
+$ flutter test
+(in workspace/)
+
+00:00 +0: loading <repo>/workspace/test/smoke_test.dart
+00:00 +0: phone portrait: pick a sailing and board a vehicle
+00:01 +1: All tests passed!
+
+exit code: 0 (expected 0)
+
+$ flutter test
+(in solution/)
+
+00:00 +0: loading <repo>/solution/test/rules_test.dart
+00:00 +0: <repo>/solution/test/rules_test.dart: lane length counts one gap between neighbours
+00:00 +1: <repo>/solution/test/rules_test.dart: height limits differ by lane
+00:00 +2: <repo>/solution/test/rules_test.dart: side weight difference may reach but not exceed 8000 kg
+00:00 +3: <repo>/solution/test/rules_test.dart: migration converts metres once and keeps every entry
+00:00 +4: <repo>/solution/test/smoke_test.dart: phone portrait: pick a sailing and board a vehicle
+00:01 +5: All tests passed!
+
+exit code: 0 (expected 0)
+
+$ flutter test
+(in alt_solution/)
+
+00:00 +0: loading <repo>/alt_solution/test/rules_test.dart
+00:00 +0: <repo>/alt_solution/test/rules_test.dart: lane length counts one gap between neighbours
+00:00 +1: <repo>/alt_solution/test/rules_test.dart: height limits differ by lane
+00:00 +2: <repo>/alt_solution/test/rules_test.dart: side weight difference may reach but not exceed 8000 kg
+00:00 +3: <repo>/alt_solution/test/rules_test.dart: migration converts metres once and keeps every entry
+00:00 +4: <repo>/alt_solution/test/smoke_test.dart: phone portrait: pick a sailing and board a vehicle
+00:01 +5: All tests passed!
+
+exit code: 0 (expected 0)
+

@@ -1,0 +1,23 @@
+$ dart run verifier/mutants.dart --report evidence/mutants_report.json
+(in repository root)
+
+--- M1: lock portrait and always show one pane
+run 1/1: FAIL fold-keeps-detail, hinge-vertical, hinge-horizontal, hinge-relocated, wide-three-pane, breakpoints, unlisted-viewports
+M1 caught: compiles=true exit=1 wide-three-pane failed=true
+--- M2: keep a fixed row height and shrink the text with FittedBox
+run 1/1: FAIL text-scale-rows
+M2 caught: compiles=true exit=1 text-scale-rows failed=true
+--- M3: derive the idempotency key from the plate
+run 1/1: FAIL same-plate-two-sailings
+M3 caught: compiles=true exit=1 same-plate-two-sailings failed=true
+--- M4: migration discards the pending queue
+run 1/1: FAIL migration, http-lost-response, http-503-order, http-concurrent-drain
+M4 caught: compiles=true exit=1 migration failed=true
+--- M5: assume the hinge is centred at x = 442
+run 1/1: FAIL hinge-horizontal, hinge-relocated
+M5 caught: compiles=true exit=1 hinge-relocated failed=true
+--- alt_solution
+run 1/1: PASS
+mutants caught: 5/5; alt_solution exit 0; exit 0
+
+exit code: 0 (expected 0)

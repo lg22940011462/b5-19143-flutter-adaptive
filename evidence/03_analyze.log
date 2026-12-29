@@ -1,0 +1,16 @@
+$ flutter analyze --fatal-infos
+(in solution/)
+
+Analyzing solution...                                           
+No issues found! (ran in 1.8s)
+
+exit code: 0 (expected 0)
+
+$ flutter analyze --fatal-infos
+(in alt_solution/)
+
+Analyzing alt_solution...                                       
+No issues found! (ran in 1.4s)
+
+exit code: 0 (expected 0)
+

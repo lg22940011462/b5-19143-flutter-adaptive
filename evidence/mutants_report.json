@@ -1,0 +1,101 @@
+{
+  "exitCode": 0,
+  "mutants": [
+    {
+      "id": "M1",
+      "idea": "lock portrait and always show one pane",
+      "patch": "verifier/mutants/M1_portrait_lock.patch",
+      "compiles": true,
+      "verifierExit": 1,
+      "target": "wide-three-pane",
+      "targetFailed": true,
+      "caught": true,
+      "allFailures": [
+        "fold-keeps-detail",
+        "hinge-vertical",
+        "hinge-horizontal",
+        "hinge-relocated",
+        "wide-three-pane",
+        "breakpoints",
+        "unlisted-viewports"
+      ],
+      "targetMessage": "viewport: 1280×800\nsteps: window 1280×800 → start app → tap sailing-S101\nexpected: 3 pane(s)\nactual: pane-list=0 pane-detail=1 pane-lanes=0\nledger: (empty)"
+    },
+    {
+      "id": "M2",
+      "idea": "keep a fixed row height and shrink the text with FittedBox",
+      "patch": "verifier/mutants/M2_fittedbox_shrink.patch",
+      "compiles": true,
+      "verifierExit": 1,
+      "target": "text-scale-rows",
+      "targetFailed": true,
+      "caught": true,
+      "allFailures": [
+        "text-scale-rows"
+      ],
+      "targetMessage": "viewport: 360×740 textScale=2.0\nsteps: window 360×740 → start app → tap sailing-S101 → window 360×740 textScale=2.0\nexpected: plate text at least 1.8× taller than at 1.0 (19.574468085106332)\nactual: 20.31901840490798\nledger: (empty)"
+    },
+    {
+      "id": "M3",
+      "idea": "derive the idempotency key from the plate",
+      "patch": "verifier/mutants/M3_plate_as_key.patch",
+      "compiles": true,
+      "verifierExit": 1,
+      "target": "same-plate-two-sailings",
+      "targetFailed": true,
+      "caught": true,
+      "allFailures": [
+        "same-plate-two-sailings"
+      ],
+      "targetMessage": "viewport: 1280×800\nsteps: window 1280×800 → start app → tap sailing-S101 → type plate-field=琼Z·Y0001 → type\nlength-field=45 → type height-field=15 → type weight-field=1500 → tap lane-2 → tap confirm-boarding\n→ tap sailing-S102 → type plate-field=琼Z·Y0001 → type length-field=45 → type height-field=15 → type\nweight-field=1500 → tap lane-2 → tap confirm-boarding\nexpected: one ledger row for S101 and one for S102\nactual: [S101]\nledger: S101/琼Z·Y0001/lane2"
+    },
+    {
+      "id": "M4",
+      "idea": "migration discards the pending queue",
+      "patch": "verifier/mutants/M4_migration_drops_outbox.patch",
+      "compiles": true,
+      "verifierExit": 1,
+      "target": "migration",
+      "targetFailed": true,
+      "caught": true,
+      "allFailures": [
+        "migration",
+        "http-lost-response",
+        "http-503-order",
+        "http-concurrent-drain"
+      ],
+      "targetMessage": "viewport: 360×740\nsteps: stored v2 data, offline → window 360×740 → start app\nexpected: both pending entries kept (59,60)\nactual: []\nledger: (empty)"
+    },
+    {
+      "id": "M5",
+      "idea": "assume the hinge is centred at x = 442",
+      "patch": "verifier/mutants/M5_hardcoded_hinge.patch",
+      "compiles": true,
+      "verifierExit": 1,
+      "target": "hinge-relocated",
+      "targetFailed": true,
+      "caught": true,
+      "allFailures": [
+        "hinge-horizontal",
+        "hinge-relocated"
+      ],
+      "targetMessage": "viewport: 1000×800 hinge=300,0,324,800\nsteps: window 1000×800 hinge=300,0,324,800 → start app → tap sailing-S101\nexpected: pane-list stays off the hinge Rect.fromLTRB(300.0, 0.0, 324.0, 800.0)\nactual: Rect.fromLTRB(0.0, 0.0, 430.0, 800.0)\nledger: (empty)"
+    }
+  ],
+  "altSolution": {
+    "app": "alt_solution",
+    "repeat": 1,
+    "checks": 26,
+    "exitCode": 0,
+    "consistent": true,
+    "runs": [
+      {
+        "run": 1,
+        "exitCode": 0,
+        "passed": 26,
+        "failed": []
+      }
+    ],
+    "failures": {}
+  }
+}

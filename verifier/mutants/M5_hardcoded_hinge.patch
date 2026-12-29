@@ -1,0 +1,15 @@
+diff --git a/lib/ui/shell/pane_layout.dart b/lib/ui/shell/pane_layout.dart
+index ea336ed..cbdb5fd 100644
+--- a/lib/ui/shell/pane_layout.dart
++++ b/lib/ui/shell/pane_layout.dart
+@@ -47,7 +47,9 @@ class PanePlan {
+         Rect.fromLTRB(left, top, right, math.max(top, math.min(low, bottom)));
+ 
+     final mode = paneModeOf(media);
+-    final hinge = separatingBounds(media.displayFeatures, size);
++    final hinge = separatingBounds(media.displayFeatures, size) == null
++        ? null
++        : Rect.fromLTRB(442 - 12, 0, 442 + 12, height);
+     if (hinge != null) {
+       final horizontal = hinge.width >= width;
+       if (mode == PaneMode.single) {
